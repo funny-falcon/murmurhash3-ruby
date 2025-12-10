@@ -419,6 +419,7 @@ rb_murmur3_32_int32_hash(int argc, VALUE* argv, VALUE self)
 	rb_raise(rb_eArgError, "accept 1 or 2 arguments: (int32[, seed])");
     }
     _int = NUM2UINT(argv[0]);
+    _int = getblock32((&_int), 0);
 
     result = MurmurHash3_x86_32(&_int, 4, argc == 1 ? 0 : NUM2UINT(argv[1]));
 
@@ -439,6 +440,7 @@ rb_murmur3_32_int64_hash(int argc, VALUE* argv, VALUE self)
 #else
     _int = NUM2ULL(argv[0]);
 #endif
+    _int = getblock64((&_int), 0);
 
     result = MurmurHash3_x86_32(&_int, 8, argc == 1 ? 0 : NUM2UINT(argv[1]));
 
@@ -581,6 +583,7 @@ rb_murmur3_128_int32_hash(int argc, VALUE* argv, VALUE self)
 	rb_raise(rb_eArgError, "accept 1 or 2 arguments: (int32[, seed])");
     }
     _int = NUM2UINT(argv[0]);
+    _int = getblock32((&_int), 0);
     MurmurHash3_x64_128(&_int, 4, argc == 1 ? 0 : NUM2UINT(argv[1]), result);
 #if WORDS_BIGENDIAN
     SWAP_128_BIT();
@@ -603,6 +606,7 @@ rb_murmur3_128_int64_hash(int argc, VALUE* argv, VALUE self)
 #else
     _int = NUM2ULL(argv[0]);
 #endif
+    _int = getblock64((&_int), 0);
     MurmurHash3_x64_128(&_int, 8, argc == 1 ? 0 : NUM2UINT(argv[1]), result);
 #if WORDS_BIGENDIAN
     SWAP_128_BIT();
